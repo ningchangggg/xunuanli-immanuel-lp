@@ -1,0 +1,123 @@
+{%- comment -%}
+  2026-12-01 以馬內曆店「一起加購」v2：全商品。放在 product.2027-products 與 product 兩個範本的 custom_liquid「imm_addon」。
+  種類：c 日曆（含手機版）、h 手帳、q 語錄卡、n 沒有多本折扣、x 不確定（只顯示售價，不算合計）。
+  折扣級距照 Grouptify：日曆 Z7zbtIe0Ce、手帳 btYPWVjhE0、語錄卡 3xH6UPrfhN，改級距要同步改 TIER。
+{%- endcomment -%}
+{%- if product.available -%}
+{%- assign ia_k = 'x' -%}{%- assign ia_n = '本商品' -%}{%- assign ia_w = '件' -%}
+{%- assign ia_map = '9623881482461|c|以馬內曆|本,9623878238429|c|子想安慰曆|本,9623895212253|c|手機版以馬內曆|份,9623895671005|c|手機版子想安慰曆|份,9624844959965|c|旅行機票日曆|本,9624844992733|c|煦暖曆|本,9624845025501|c|幹話日曆|本,9624845091037|c|鮮花圖鑑日曆|本,9629356523741|c|手機版煦暖曆|份,9629356982493|c|手機版旅行曆|份,9629357080797|c|手機版幹話曆|份,9629357572317|c|手機版鮮花圖鑑日曆|份,9624845222109|h|2027 手帳|本,15429092999389|h|電子版手帳|份,9624845189341|q|語錄卡|盒,9623883972829|n|以馬月曆|份,9624845156573|n|煦暖月曆|份,9635285795037|n|日日為孩子禱告|本,9617991860445|n|值班小夜燈|件,9619778175197|n|悅讀聖經：詩篇|本,9619784106205|n|悅讀聖經：箴言|本' | split: ',' -%}
+{%- for row in ia_map -%}{%- assign f = row | split: '|' -%}{%- assign ia_id = f[0] | times: 1 -%}{%- if ia_id == product.id -%}{%- assign ia_k = f[1] -%}{%- assign ia_n = f[2] -%}{%- assign ia_w = f[3] -%}{%- endif -%}{%- endfor -%}
+{%- assign ia_list = '2027-以馬內曆|以馬內曆|c|本,2027-子想安慰曆|子想安慰曆|c|本,2027-煦暖曆|煦暖曆|c|本,2027-電子版日曆-以馬內曆|手機版以馬內曆|c|份,2027-電子版日曆-子想安慰曆|手機版子想安慰曆|c|份,2027旅行機票日曆|旅行機票日曆|c|本,2027-厭世日曆|幹話日曆|c|本,2027-花語日曆|鮮花圖鑑日曆|c|本,2027-煦暖手帳|2027 手帳|h|本,2027-語錄卡|語錄卡|q|盒,2027-以馬月曆|以馬月曆|n|份,日日為孩子禱告-365天與神同行的教養|日日為孩子禱告|n|本' | split: ',' -%}
+<style>
+#imm-addon{margin:2rem 0;color:#3b302a;letter-spacing:.02em}
+#imm-addon *{box-sizing:border-box}
+#imm-addon h3{margin:0 0 .9rem;font-size:1.9rem;font-weight:600;line-height:1.4;color:#24314a}
+#imm-addon em{font-style:normal;color:#8e2f32}
+#imm-addon .l{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d9cbb2;border-radius:10px;overflow:hidden;background:#fff}
+#imm-addon .l div{padding:.7rem .2rem;text-align:center;font-size:1.3rem;line-height:1.4;border-left:1px solid #e9dfcc}
+#imm-addon .l div:first-child{border-left:0}
+#imm-addon .l b{display:block;font-size:1.8rem;font-weight:600}
+#imm-addon .l .on{background:#24314a;color:#fff}
+#imm-addon .m{margin:.7rem 0;font-size:1.5rem;line-height:1.5}
+#imm-addon .m b{color:#8e2f32}
+#imm-addon .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font-size:1.4rem;min-height:3.4rem}
+#imm-addon .ar{display:none;gap:.6rem}
+@media(hover:hover) and (pointer:fine){#imm-addon .ar{display:flex}}
+#imm-addon .ar button{width:3.4rem;height:3.4rem;padding:0;border:1px solid #cdbb9b;border-radius:50%;background:#fff;font-size:2rem;line-height:1;color:inherit;cursor:pointer}
+#imm-addon .r{display:flex;gap:.9rem;overflow-x:auto;padding:.2rem .2rem .6rem;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+#imm-addon .c{flex:0 0 134px;scroll-snap-align:start;padding:.7rem;border:1px solid #d9cbb2;border-radius:10px;background:#fff}
+#imm-addon .c.on{border-color:#24314a;box-shadow:0 0 0 1px #24314a}
+#imm-addon .c img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:7px}
+#imm-addon .n{display:block;margin-top:.6rem;font-size:1.4rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#imm-addon .u{display:block;min-height:1.9rem;margin-bottom:.4rem;font-size:1.2rem;line-height:1.9rem;color:#8a7c70}
+#imm-addon .a{display:block;width:100%;min-height:44px;padding:0;border:0;border-radius:8px;background:#8e2f32;color:#fff;font:inherit;font-size:1.4rem;font-weight:600;cursor:pointer}
+#imm-addon .q{display:none;justify-content:space-between;align-items:center;height:44px;border:1px solid #24314a;border-radius:8px}
+#imm-addon .q button{width:44px;height:42px;padding:0;border:0;background:none;font-size:2rem;color:inherit;cursor:pointer}
+#imm-addon .q b{font-size:1.5rem}
+#imm-addon .c.on .a{display:none}
+#imm-addon .c.on .q{display:flex}
+#imm-addon .p label{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem;align-items:center;margin-top:.8rem;font-size:1.4rem;line-height:1.35}
+#imm-addon .p select{width:100%;min-height:44px;padding:0 .8rem;border:1px solid #bba;border-radius:8px;background:#fff;font:inherit;font-size:16px;color:inherit}
+#imm-addon .s{margin-top:1.2rem;padding:1rem 1.4rem;border:1px solid #d9cbb2;border-radius:10px;background:#fff}
+#imm-addon .s div{display:flex;justify-content:space-between;gap:1rem;font-size:1.4rem;line-height:1.7}
+#imm-addon .s .g{color:#8e2f32}
+#imm-addon .s .t{margin-top:.4rem;padding-top:.5rem;border-top:1px solid #e9dfcc;font-size:1.8rem;font-weight:600}
+#imm-addon .e{margin:.8rem 0 0;font-size:1.4rem;color:#8e2f32}
+#imm-addon .e:empty,#imm-addon .s:empty,#imm-addon [hidden]{display:none!important}
+#imm-addon button:focus-visible,#imm-addon select:focus-visible{outline:3px solid #b08640;outline-offset:2px}
+</style>
+<div id="imm-addon" data-twd="{% if cart.currency.iso_code == 'TWD' and ia_k != 'x' %}1{% else %}0{% endif %}" data-k="{{ ia_k }}" data-n="{{ ia_n }}" data-w="{{ ia_w }}" data-price="{{ product.price }}" data-prices='{ {%- for v in product.variants -%}"{{ v.id }}":{{ v.price }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }'>
+  <h3></h3><div class="l"></div><p class="m" aria-live="polite"></p>
+  <div class="h"><span>任選加購{% if ia_k == 'c' %}，不同款日曆一起算折扣{% endif %}</span><span class="ar"><button type="button" data-g="-1" aria-label="往左看">‹</button><button type="button" data-g="1" aria-label="往右看">›</button></span></div>
+  <div class="r">
+  {%- for row in ia_list -%}
+    {%- assign f = row | split: '|' -%}{%- assign ap = all_products[f[0]] -%}
+    {%- if ap.id and ap.available and ap.id != product.id -%}
+    <div class="c" role="group" aria-label="{{ f[1] }}" data-n="{{ f[1] }}" data-k="{{ f[2] }}" data-w="{{ f[3] }}" data-p="{{ ap.price }}" data-m="{{ ap.price | money | strip_html | escape }}">
+      <img src="{{ ap.featured_image | image_url: width: 300 }}" width="300" height="300" loading="lazy" alt="{{ f[1] }}">
+      <span class="n">{{ f[1] }}</span><span class="u"></span>
+      <button type="button" class="a" aria-label="加購{{ f[1] }}"></button>
+      <div class="q"><button type="button" data-d="-1" aria-label="減少">−</button><b>0</b><button type="button" data-d="1" aria-label="增加">+</button></div>
+      <select hidden>{%- for v in ap.variants -%}{%- if v.available -%}<option value="{{ v.id }}">{{ v.title | escape }}</option>{%- endif -%}{%- endfor -%}</select>
+    </div>
+    {%- endif -%}
+  {%- endfor -%}
+  </div>
+  <div class="p"></div><div class="s"></div><p class="e" role="alert"></p>
+</div>
+<script>
+(function(){
+  function go(){
+    var R=document.getElementById('imm-addon');if(!R||R.dataset.on)return;R.dataset.on=1;
+    var $=function(s){return R.querySelector(s)},T=R.dataset.twd==='1',MP=R.dataset.price/100,rail=$('.r');
+    var TIER={c:[[2,40],[3,60],[5,80],[10,90],[15,100],[20,110],[30,118],[40,128],[50,138],[60,148]],h:[[2,40],[3,70],[5,100],[10,110],[15,120],[20,130],[30,130],[40,140],[50,150],[60,160]],q:[[2,20],[3,30],[5,40],[10,50],[15,60],[20,70],[30,80],[40,90],[50,100],[60,110]]};
+    function off(k,n){if(n>69)return 0;var d=0;(TIER[k]||[]).forEach(function(t){if(n>=t[0])d=t[1]});return d}
+    function m(n){return '$'+Math.round(n).toLocaleString('en-US')}
+    var main=R.closest('section')||document,QI=function(){return main.querySelector('input[name="quantity"]')};
+    var C=[].map.call(R.querySelectorAll('.c'),function(e){return{e:e,n:e.dataset.n,k:e.dataset.k,w:e.dataset.w,p:e.dataset.p/100,q:0,s:e.querySelector('select')}});
+    function marg(k,n,p){return p-((n+1)*off(k,n+1)-n*off(k,n))}
+    var K=R.dataset.k,MN=R.dataset.n,W=R.dataset.w,UN=K==='q'?'盒':K==='c'?(W==='份'?'份':'本'):W,FW=K==='c'?'日曆':K==='h'?'手帳':'語錄卡',LD=T&&(K==='c'||K==='h'||K==='q'),PR=JSON.parse(R.dataset.prices);
+    function draw(){
+      var vi=main.querySelector('form[data-type="add-to-cart-form"] input[name="id"]');if(vi&&PR[vi.value])MP=PR[vi.value]/100;
+      var b=Math.max(1,parseInt((QI()||{}).value,10)||1),N={c:0,h:0,q:0,n:0};if(N[K]!=null)N[K]=b;C.forEach(function(o){N[o.k]+=o.q});
+      var n=N[K]||0,any=C.some(function(o){return o.q}),odd=['h','q'].some(function(k){return N[k]>14});
+      $('h3').innerHTML=!LD?'一起加購':n<2?'再加 1 '+UN+FW+'，<em>2 '+UN+'都降價</em>':n===2?'再加 1 '+UN+'，<em>3 '+UN+'再降價</em>':odd?'一起加購':n+' '+UN+FW+'，<em>每'+UN+' '+m(MP-off(K,n))+'</em>';
+      $('.l').hidden=$('.m').hidden=!LD||odd;
+      if(LD){$('.l').innerHTML=[1,2,3].map(function(i){return '<div'+((i<3?n===i:n>=3&&n<5)?' class="on"':'')+'>買 '+i+' '+UN+'<b>'+m(MP-off(K,i))+'</b>每'+UN+'</div>'}).join('');
+        $('.m').innerHTML=n<2?'再加 1 '+UN+'只要 <b>'+m(marg(K,1,MP))+'</b>，2 '+UN+'共 <b>'+m(2*(MP-off(K,2)))+'</b>':n===2?'已省 <b>'+m(n*off(K,n))+'</b>，第 3 '+UN+'只要 <b>'+m(marg(K,2,MP))+'</b>':'已省 <b>'+m(n*off(K,n))+'</b>，'+n+' '+UN+'共 <b>'+m(n*(MP-off(K,n)))+'</b>'}
+      C.forEach(function(o){var a=marg(o.k,N[o.k],o.p);o.e.classList.toggle('on',o.q>0);o.e.querySelector('.q b').textContent=o.q;
+        o.e.querySelector('.a').textContent='加購 '+(T?m(a):o.e.dataset.m);
+        o.e.querySelector('.u').innerHTML=!T?'':o.q?'每'+o.w+' '+m(o.p-off(o.k,N[o.k])):a<o.p?'<s>'+m(o.p)+'</s>':'&nbsp;'});
+      var h='';if(any&&T&&!odd){var t=b*MP;h+='<div><span>'+MN+' '+b+' '+W+'</span><span>'+m(b*MP)+'</span></div>';
+        C.forEach(function(o){if(o.q){t+=o.q*o.p;h+='<div><span>'+o.n+' '+o.q+' '+o.w+'</span><span>'+m(o.q*o.p)+'</span></div>'}});
+        [['日曆多本優惠','c'],['手帳多本優惠','h'],['語錄卡多盒優惠','q']].forEach(function(x){var d=N[x[1]]*off(x[1],N[x[1]]);if(d){t-=d;h+='<div class="g"><span>'+x[0]+'</span><span>−'+m(d)+'</span></div>'}});
+        h+='<div class="t"><span>合計</span><span>'+m(t)+'</span></div>'}
+      $('.s').innerHTML=h;R.dataset.total=any&&T&&!odd?t:'';
+      var P=$('.p');P.innerHTML='';C.forEach(function(o){if(!o.q||o.s.options.length<2)return;var l=document.createElement('label'),s=document.createElement('span'),c=o.s.cloneNode(true);c.hidden=false;c.value=o.s.value;s.textContent=o.n;l.append(s,c);c.addEventListener('change',function(e){e.stopPropagation();o.s.value=c.value});P.append(l)});
+    }
+    R.addEventListener('click',function(e){
+      var g=e.target.closest('[data-g]');if(g){rail.scrollBy({left:g.dataset.g*286,behavior:'smooth'});return}
+      var c=e.target.closest('.c');if(!c)return;var o=C.filter(function(x){return x.e===c})[0],d=e.target.closest('[data-d]');
+      if(d)o.q=Math.max(0,Math.min(o.k==='c'?20:9,o.q+ +d.dataset.d));else if(e.target.closest('.a'))o.q=1;else return;
+      $('.e').textContent='';draw();
+    });
+    document.addEventListener('change',function(e){if(!R.contains(e.target))setTimeout(draw,30)});
+    document.addEventListener('click',function(e){if(e.target.closest('quantity-input'))setTimeout(draw,60)});
+    document.addEventListener('submit',function(e){
+      var f=e.target,sel=C.filter(function(o){return o.q});if(!sel.length||!f.matches('form[data-type="add-to-cart-form"]')||(f.closest('section')&&!f.closest('section').contains(R)))return;
+      e.preventDefault();e.stopImmediatePropagation();
+      var fd=new FormData(f),pr={},b=f.querySelector('[type="submit"]'),it={id:+fd.get('id'),quantity:Math.max(1,parseInt((QI()||{}).value,10)||1)};
+      fd.forEach(function(v,k){var x=k.match(/^properties\[(.+)\]$/);if(x&&v)pr[x[1]]=v});if(Object.keys(pr).length)it.properties=pr;
+      b.disabled=true;b.classList.add('loading');$('.e').textContent='';
+      fetch(window.Shopify.routes.root+'cart/add.js',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({items:sel.map(function(o){return{id:+o.s.value,quantity:o.q}}).concat([it])})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw j})})
+      .then(function(){location.href=window.Shopify.routes.root+'cart'})
+      .catch(function(x){b.disabled=false;b.classList.remove('loading');$('.e').textContent=(x&&x.description)||'加入購物車失敗，請再試一次。'});
+    },true);
+    addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+    draw();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+{%- endif -%}
